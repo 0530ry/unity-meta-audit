@@ -6,6 +6,14 @@ Unity 项目资源健康检查工具：在编辑器中定位丢失脚本及疑�
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Editor package: preview](https://img.shields.io/badge/editor%20package-0.3.0%20preview-orange.svg)](unity-package/package.json)
 
+## Try it and share feedback / 试用与反馈
+
+- [Install the editor package](#install--安装) · [Download source ZIP](https://github.com/0530ry/unity-meta-audit/archive/refs/heads/main.zip)
+- [Report a bug or suggest a feature](https://github.com/0530ry/unity-meta-audit/issues/new/choose)
+- [Version archive / 历史版本](docs/versions.md) · [Manual validation checklist](docs/unity-smoke-test.md)
+
+Seeking early testers on Unity 2022.3 LTS or later. Please test on a disposable project first and report the actual result. No need to star the repository to use the tool.
+
 ## Unity Editor package — v0.3.0 preview
 
 Target: Unity 2022.3 LTS and later (compatibility not yet verified in a running editor). No Python required for the editor features. No account, telemetry or external service needed by the scanner.
