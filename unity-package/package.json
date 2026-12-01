@@ -1,0 +1,17 @@
+{
+  "name": "com.meta-audit.unity",
+  "version": "0.3.0",
+  "displayName": "Unity Meta Audit",
+  "description": "Read-only prefab and scene checks for missing scripts and possible broken object references.",
+  "unity": "2022.3",
+  "license": "MIT",
+  "keywords": [
+    "unity",
+    "editor",
+    "validation",
+    "prefab",
+    "missing-script",
+    "asset-audit"
+  ],
+  "documentationUrl": "https://github.com/0530ry/unity-meta-audit"
+}
