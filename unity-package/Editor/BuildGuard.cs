@@ -8,7 +8,7 @@ namespace UnityMetaAudit.Editor
 {
     public sealed class BuildGuard : IProcessSceneWithReport
     {
-        internal const string Key = "UnityMetaAudit.BlockBuildMissingScripts";
+        internal static string Key => "UnityMetaAudit.BlockBuildMissingScripts." + UnityEngine.Application.dataPath;
         public int callbackOrder => 0;
 
         public void OnProcessScene(Scene scene, BuildReport report)
