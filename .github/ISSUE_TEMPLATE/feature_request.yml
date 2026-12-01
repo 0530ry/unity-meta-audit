@@ -1,0 +1,16 @@
+name: Feature request / 功能建议
+description: Suggest a practical improvement for Unity workflows.
+title: "[Feature] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and workflow / 遇到的问题与场景
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Proposed behavior / 希望实现的功能
+    validations:
+      required: true
