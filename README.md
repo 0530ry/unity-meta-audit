@@ -1,24 +1,63 @@
 # Unity Meta Audit
 
-Unity 项目资源元数据检查工具。面向多人协作、Git 提交前检查与资源迁移。只读扫描，不修改文件，不联网。
+**v0.2.0** — 面向 Unity 开发团队的只读资源检查工具。适合提交前、资源迁移后、合并分支后进行检查；不会自动修改 Unity 文件。
 
-## 功能
-- 检查 Assets 中缺失的 `.meta` 文件（包括目录）。
-- 检查孤立 `.meta`、无效 GUID 和重复 GUID。
-- 支持 JSON 输出，便于接入 CI。
+## 能发现什么？
 
-## 使用
-需要 Python 3.10 或更高版本，无第三方依赖。下载仓库后在终端执行：
+| 问题 | 示例 |
+|---|---|
+| 缺失或孤立 .meta | 复制模型或文件夹时漏掉了元数据 |
+| 无效或重复 GUID | 两个资源使用同一个 GUID |
+| 疑似断开的资源引用 | 文本序列化场景或 Prefab 引用了未找到的外部 GUID |
+| GUID 变化 | 同一路径资源重新生成了 .meta，可能导致旧引用失效 |
+
+## 快速开始
+
+Python 3.10+，无需第三方依赖。下载仓库，在终端运行：
 
 ```sh
 python unity_meta_audit.py "D:/MyUnityProject/Assets"
 python unity_meta_audit.py "D:/MyUnityProject/Assets" --json
+python unity_meta_audit.py --version
+```
+
+### 检查场景、Prefab、材质的资源引用
+
+在 Unity 中使用 Edit > Project Settings > Editor > Asset Serialization > Force Text，并确保待扫描资源已经以文本格式保存。完成资源导入后执行：
+
+```sh
+python unity_meta_audit.py "D:/MyUnityProject/Assets" --references --external-root "D:/MyUnityProject/Library/PackageCache" --json
+```
+
+如果不存在 PackageCache，请去掉该参数。可重复使用 --external-root 指向已安装依赖包或本地 Packages 目录；--allow-guid 可以添加已确认存在的外部 GUID。JSON 报告包含资源相对路径、行号和 GUID，可在 Unity 中定位问题。
+
+注意：unresolved_reference 表示疑似问题，不代表已确认丢失。未扫描的依赖包、特殊 Unity 内置资源、生成资源等可能产生误报。工具仅检查受支持扩展名的文本序列化文件中的常见单行 PPtr 格式，无法检查二进制资源、fileID 对应的子对象、动态加载路径或所有 YAML 变体。
+
+### 比较资源迁移前后的 GUID
+
+在项目健康时保存基准（Windows PowerShell 7 或 Bash）：
+
+```sh
+python unity_meta_audit.py "D:/MyUnityProject/Assets" --snapshot > baseline.json
+python unity_meta_audit.py "D:/MyUnityProject/Assets" --baseline baseline.json
+```
+
+基准文件请放在 Assets 目录外。快照仅在元数据检查通过时输出；同一路径 GUID 变化会报告，正常移动、删除和新增文件不会单独报告。不要把包含内部资源路径的快照上传到公共仓库。
+
+### 自动化与返回码
+
+- 0：没有发现问题
+- 1：发现诊断项（包括疑似断开引用）
+- 2：参数、基准文件或扫描读取错误（单个资产读取失败也可能作为诊断项返回 1）
+
+```sh
 python -m unittest discover -s tests -v
 ```
 
-返回码：0 无问题；1 发现问题；2 参数或读取错误。请在 Unity 完成资源导入后执行。本工具不判断资源引用是否有效，不自动修复 GUID；隐藏路径、以 ~ 结尾的路径及符号链接不纳入审计。
+仓库包含 GitHub Actions 自动测试。隐藏路径、以 ~ 结尾的路径、扫描目录中的符号链接不纳入审计。此工具不替代 Unity 编辑器内的依赖检查和人工验证，也不会重写 GUID。
 
-## 贡献
-欢迎提交可复现的测试用例和改进；不要上传商业游戏素材或内部项目数据。初始版本，尚未验证真实团队项目中的表现。
+## 参与贡献
+
+请提交最小可复现示例、Unity 版本、运行命令及预期结果。不要上传内部项目、商业素材或隐私数据。本项目为初期版本，尚未验证所有 Unity 版本和真实大型项目。
 
 MIT License.
