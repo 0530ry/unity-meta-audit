@@ -1,6 +1,46 @@
 # Unity Meta Audit
 
-**v0.2.0** — 面向 Unity 开发团队的只读资源检查工具。适合提交前、资源迁移后、合并分支后进行检查；不会自动修改 Unity 文件。
+**Find missing scripts and broken asset references before shipping your Unity game.**  
+Unity 项目资源健康检查工具：在编辑器中定位丢失脚本及疑似断开的对象引用，另提供独立的 Python 元数据审计。
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Editor package: preview](https://img.shields.io/badge/editor%20package-0.3.0%20preview-orange.svg)](unity-package/package.json)
+
+## Unity Editor package — v0.3.0 preview
+
+Target: Unity 2022.3 LTS and later (compatibility not yet verified in a running editor). No Python required for the editor features. No account, telemetry or external service needed by the scanner.
+
+### Install / 安装
+
+1. Ensure Git is installed and accessible to Unity.
+2. Open Window > Package Manager and select Add package from git URL (the label can vary with editor version).
+3. Paste the following URL:
+
+```text
+https://github.com/0530ry/unity-meta-audit.git?path=/unity-package
+```
+
+4. Open **Tools > Unity Meta Audit**, choose the scan scope, then click Scan project.
+
+Alternative: download the repository ZIP, extract it and use Add package from disk to select unity-package/package.json. For reproducible projects, pin the Git dependency to a reviewed commit rather than tracking main.
+
+### Editor features / 编辑器功能
+
+| Feature | Scope |
+| --- | --- |
+| Missing scripts | Prefab assets under Assets and currently open scenes, including inactive children |
+| Possible broken references | Serialized component object references with a nonzero instance ID and no resolved object |
+| Locate findings | Select a live scene object or its source prefab asset |
+| Filter and export | Search results, paginate and export local JSON |
+| Build guard | Optional per-project local preference; fails builds when processed build scenes contain missing scripts |
+
+The scanner does not open other scenes or modify assets. It is not an exhaustive dependency checker: some reference types, unopened scenes and ScriptableObject assets are not covered. Reference findings may require manual verification. A cancelled or failed scan is incomplete. Large scans can temporarily occupy the editor main thread. Build guard is off by default and does not block builds for heuristic reference findings.
+
+**Validation status:** source preview, not yet compiled or exercised in a real Unity editor in this environment. See [manual smoke test](docs/unity-smoke-test.md) before relying on the build guard. Report reproducible problems with your Unity version and minimal test project; do not upload private project data.
+
+## Python CLI — v0.2.0
+
+面向 Unity 开发团队的只读资源检查工具。适合提交前、资源迁移后、合并分支后进行检查；不会自动修改 Unity 文件。
 
 ## 能发现什么？
 
@@ -58,6 +98,6 @@ python -m unittest discover -s tests -v
 
 ## 参与贡献
 
-请提交最小可复现示例、Unity 版本、运行命令及预期结果。不要上传内部项目、商业素材或隐私数据。本项目为初期版本，尚未验证所有 Unity 版本和真实大型项目。
+请提交最小可复现示例、Unity 版本、运行命令及预期结果。不要上传内部项目、商业素材或隐私数据。本项目仍处于早期阶段，欢迎真实使用反馈。
 
 MIT License.
