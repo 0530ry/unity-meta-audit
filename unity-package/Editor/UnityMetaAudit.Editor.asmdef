@@ -1,0 +1,8 @@
+{
+  "name": "UnityMetaAudit.Editor",
+  "rootNamespace": "UnityMetaAudit.Editor",
+  "includePlatforms": [
+    "Editor"
+  ],
+  "autoReferenced": true
+}
