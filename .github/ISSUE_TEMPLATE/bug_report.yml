@@ -1,0 +1,36 @@
+name: Bug report / 问题反馈
+description: Report a reproducible Unity Meta Audit problem.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "Please use a minimal disposable test project. Do not include credentials, private assets, personal information or internal paths."
+  - type: input
+    id: unity
+    attributes:
+      label: Unity version and OS / Unity 版本与系统
+      placeholder: "2022.3.x, Windows 11"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Package version or commit / 插件版本或提交
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / 复现步骤
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Expected and actual results / 预期与实际结果
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized logs / 脱敏日志
