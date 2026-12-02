@@ -4,7 +4,7 @@
 Unity 项目资源健康检查工具：在编辑器中定位丢失脚本及疑似断开的对象引用，另提供独立的 Python 元数据审计。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Editor package: preview](https://img.shields.io/badge/editor%20package-0.3.0%20preview-orange.svg)](unity-package/package.json)
+[![Editor package: preview](https://img.shields.io/badge/editor%20package-0.4.0%20preview-orange.svg)](unity-package/package.json)
 
 ## Try it and share feedback / 试用与反馈
 
@@ -14,7 +14,7 @@ Unity 项目资源健康检查工具：在编辑器中定位丢失脚本及疑�
 
 Seeking early testers on Unity 2022.3 LTS or later. Please test on a disposable project first and report the actual result. No need to star the repository to use the tool.
 
-## Unity Editor package — v0.3.0 preview
+## Unity Editor package — v0.4.0 preview
 
 Target: Unity 2022.3 LTS and later (compatibility not yet verified in a running editor). No Python required for the editor features. No account, telemetry or external service needed by the scanner.
 
@@ -32,17 +32,22 @@ https://github.com/0530ry/unity-meta-audit.git?path=/unity-package
 
 Alternative: download the repository ZIP, extract it and use Add package from disk to select unity-package/package.json. For reproducible projects, pin the Git dependency to a reviewed commit rather than tracking main.
 
+### New: saved scene scan / 已保存场景扫描
+
+Select **Saved scenes** → **Enabled build settings** or **All Assets scenes**. The scanner reads saved text only, without loading scenes. Results identify the asset, serialized object ID and line number. Binary or unsupported scenes may be skipped; a skipped item makes the report incomplete. If a scene is also scanned live, its disk copy is omitted. This feature does not save pending scene changes or run scene scripts. See the smoke-test checklist for validation.
+
 ### Editor features / 编辑器功能
 
 | Feature | Scope |
 | --- | --- |
 | Missing scripts | Prefab assets under Assets and currently open scenes, including inactive children |
+| Saved scene script audit | Optional: enabled EditorBuildSettings scenes or all scenes under Assets, inspected on disk without opening them |
 | Possible broken references | Serialized component object references with a nonzero instance ID and no resolved object |
 | Locate findings | Select a live scene object or its source prefab asset |
 | Filter and export | Search results, paginate and export local JSON |
 | Build guard | Optional per-project local preference; fails builds when processed build scenes contain missing scripts |
 
-The scanner does not open other scenes or modify assets. It is not an exhaustive dependency checker: some reference types, unopened scenes and ScriptableObject assets are not covered. Reference findings may require manual verification. A cancelled or failed scan is incomplete. Large scans can temporarily occupy the editor main thread. Build guard is off by default and does not block builds for heuristic reference findings.
+The scanner does not open other scenes or modify assets. The optional saved-scene audit only recognizes supported Unity text YAML class-114 script reference records; it cannot verify every missing component, prefab override, compiled type or binary scene. Open-scene and prefab scans remain the more complete checks for loaded objects. Unrecognized formats are reported as skipped where detected. Build-settings scope uses enabled EditorBuildSettings scenes under Assets; Unity 6 custom build profiles are not separately enumerated. ScriptableObject assets are not covered. Reference findings may require manual verification. A cancelled or failed scan is incomplete. Large scans can temporarily occupy the editor main thread. Build guard is off by default and does not block builds for heuristic reference findings.
 
 **Validation status:** source preview, not yet compiled or exercised in a real Unity editor in this environment. See [manual smoke test](docs/unity-smoke-test.md) before relying on the build guard. Report reproducible problems with your Unity version and minimal test project; do not upload private project data.
 
