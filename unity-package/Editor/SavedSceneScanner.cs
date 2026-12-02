@@ -14,7 +14,7 @@ namespace UnityMetaAudit.Editor
         private static readonly Regex Header = new Regex(
             @"^--- !u!(\d+) &(-?\d+)(?:\s|$)", RegexOptions.CultureInvariant);
         private static readonly Regex Script = new Regex(
-            @"^  m_Script:\s*\{\s*fileID:\s*(-?\d+)(?:\s*,\s*guid:\s*([0-9a-fA-F]{32}))?",
+            @"^  m_Script:\s*\{\s*fileID:\s*(-?\d+)(?:\s*,\s*guid:\s*([0-9a-fA-F]{32})\s*,\s*type:\s*\d+)?\s*\}\s*$",
             RegexOptions.CultureInvariant);
 
         internal static string[] Paths(bool buildOnly)
@@ -74,7 +74,12 @@ namespace UnityMetaAudit.Editor
                         string fileId = match.Groups[1].Value;
                         string guid = match.Groups[2].Value;
                         bool missing = fileId == "0";
-                        if (!missing && guid.Length == 0) continue; // local or unsupported reference
+                        if (!missing && guid.Length == 0)
+                        {
+                            findings.Add(new Finding { kind = "Scan skipped", asset = path,
+                                detail = "Local script reference not resolved at line " + lineNumber });
+                            continue;
+                        }
                         if (!missing)
                         {
                             if (!cache.TryGetValue(guid, out bool found))
