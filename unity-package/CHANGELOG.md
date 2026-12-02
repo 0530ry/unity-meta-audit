@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0 (2026-12-02)
+- New Asset Storage editor window: indexed source-file size totals, top 100 largest assets, duplicate-content groups based on size and SHA-256.
+- Inspect assets by selecting them in the Project window; export local JSON reports to new files.
+- Exclude metadata, zero-byte duplicate candidates, folders, linked paths and assets outside Assets; explicitly report skipped or unreadable indexed files and partial scans.
+- No deletion or automatic merging. Source bytes are not runtime memory or build sizes.
+- Preview: Unity compilation and runtime validation pending.
+
 ## 0.4.0 (2026-12-02)
 - Optional read-only inspection of saved scenes under Assets or enabled scenes in EditorBuildSettings.
 - Detect null or unresolved script references in supported text-serialized scene objects without opening the scene.
