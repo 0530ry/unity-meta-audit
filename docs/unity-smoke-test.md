@@ -13,6 +13,11 @@ Status: **not executed**. Run in a disposable Unity project, not a production ga
 | Click Locate on the prefab finding | The prefab asset is selected in Project |
 | Clear an ordinary optional object reference | A normal null reference is not reported as missing |
 | Delete a referenced test asset and inspect the remaining serialized reference | Verify whether the heuristic reports it; record actual behavior |
+| Enable saved-scene scanning with a text-serialized closed scene containing a null or unresolved script reference | A possible missing scene script is reported with path and line; scene remains closed |
+| Select enabled build settings and include one enabled and one disabled scene | Only enabled scenes under Assets are selected for saved-scene scanning |
+| Scan a scene both open and selected for disk scan | Live scan runs once; saved copy is omitted |
+| Include a binary scene in saved-scene scan | Scan skipped is reported, complete is false |
+| Export a cancelled or skipped scan | JSON includes scope, processed and planned counts, and complete=false |
 | Cancel a scan containing multiple prefabs | Partial report, progress bar cleared |
 | Filter by path and export JSON | Filter works; exported report includes all findings and complete flag |
 | Enable build guard, build a disposable scene containing a missing script | Build fails with a useful hierarchy message |
