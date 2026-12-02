@@ -1,8 +1,8 @@
 {
   "name": "com.meta-audit.unity",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "displayName": "Unity Meta Audit",
-  "description": "Read-only prefab, open scene and saved scene checks for missing scripts and possible broken references.",
+  "description": "Read-only script, reference and source asset storage auditing for Unity.",
   "unity": "2022.3",
   "license": "MIT",
   "keywords": [
