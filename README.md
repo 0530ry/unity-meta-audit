@@ -4,7 +4,7 @@
 Unity 项目资源健康检查工具：在编辑器中定位丢失脚本及疑似断开的对象引用，另提供独立的 Python 元数据审计。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Editor package: preview](https://img.shields.io/badge/editor%20package-0.4.0%20preview-orange.svg)](unity-package/package.json)
+[![Editor package: preview](https://img.shields.io/badge/editor%20package-0.5.0%20preview-orange.svg)](unity-package/package.json)
 
 ## Try it and share feedback / 试用与反馈
 
@@ -14,7 +14,7 @@ Unity 项目资源健康检查工具：在编辑器中定位丢失脚本及疑�
 
 Seeking early testers on Unity 2022.3 LTS or later. Please test on a disposable project first and report the actual result. No need to star the repository to use the tool.
 
-## Unity Editor package — v0.4.0 preview
+## Unity Editor package — v0.5.0 preview
 
 Target: Unity 2022.3 LTS and later (compatibility not yet verified in a running editor). No Python required for the editor features. No account, telemetry or external service needed by the scanner.
 
@@ -32,7 +32,13 @@ https://github.com/0530ry/unity-meta-audit.git?path=/unity-package
 
 Alternative: download the repository ZIP, extract it and use Add package from disk to select unity-package/package.json. For reproducible projects, pin the Git dependency to a reviewed commit rather than tracking main.
 
-### New: saved scene scan / 已保存场景扫描
+### New: Asset Storage / 资源存储分析
+
+Open **Tools > Unity Meta Audit - Storage** and click **Scan Assets**. The separate window indexes imported source files under Assets, lists the top 100 largest files and groups nonempty same-size files with matching SHA-256 hashes. Select Locate to find an asset in the Project window, or export a new local JSON report. Cancellation and unreadable or linked source paths produce partial results.
+
+重复文件检测只比较源文件字节；即使字节完全相同，GUID、导入设置、资源引用和用途也可能不同。不要直接删除检测到的重复文件。报告的额外源文件大小是理论重复字节数，不代表可安全释放的空间、最终游戏包大小或运行时内存。只统计 AssetDatabase 已识别的 Assets 源文件，不包含 Library、Packages、.meta 或未导入的文件。大型资源的哈希计算可能暂时占用编辑器主线程；在文件不变动时扫描。
+
+### Saved scene scan / 已保存场景扫描
 
 Select **Saved scenes** → **Enabled build settings** or **All Assets scenes**. The scanner reads saved text only, without loading scenes. Results identify the asset, serialized object ID and line number. Binary or unsupported scenes may be skipped; a skipped item makes the report incomplete. If a scene is also scanned live, its disk copy is omitted. This feature does not save pending scene changes or run scene scripts. See the smoke-test checklist for validation.
 
