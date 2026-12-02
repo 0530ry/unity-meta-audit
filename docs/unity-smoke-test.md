@@ -4,6 +4,12 @@ Status: **not executed**. Run in a disposable Unity project, not a production ga
 
 | Test | Expected result |
 |---|---|
+| Open Tools > Unity Meta Audit - Storage in a disposable project | Storage window appears |
+| Import two nonempty files with identical bytes and a different same-size file | Only the matching SHA-256 files form a duplicate group |
+| Import a larger source file | Largest list orders by descending source-file size |
+| Duplicate empty files | Not counted as duplicate candidates |
+| Cancel during hashing | Partial report and progress bar cleared |
+| Export storage report to a new file; try an existing file | JSON created for new path; existing file is not overwritten |
 | Install from Git URL or disk | Editor compiles without errors; Tools > Unity Meta Audit appears |
 | Clean scene with an ordinary cube | No missing-script findings for the cube |
 | Create a dummy MonoBehaviour, attach to a scene object, save, then delete its script in the disposable project | After import, missing script is reported |
