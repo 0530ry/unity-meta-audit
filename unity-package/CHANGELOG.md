@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.1 (2026-12-03)
+- Both report exporters refuse to overwrite existing files.
+- Shared source-path validation rejects out-of-Assets paths and detected links.
+- Large-file SHA-256 hashing checks cancellation between blocks.
+- Added standalone .NET 8 regression checks for the shared C# file helper, with Windows and Linux CI jobs.
+- Unity editor compilation and integration testing still pending.
+
 ## 0.5.0 (2026-12-02)
 - New Asset Storage editor window: indexed source-file size totals, top 100 largest assets, duplicate-content groups based on size and SHA-256.
 - Inspect assets by selecting them in the Project window; export local JSON reports to new files.
