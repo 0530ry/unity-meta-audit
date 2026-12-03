@@ -4,7 +4,7 @@
 Unity 项目资源健康检查工具：在编辑器中定位丢失脚本及疑似断开的对象引用，另提供独立的 Python 元数据审计。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Editor package: preview](https://img.shields.io/badge/editor%20package-0.5.0%20preview-orange.svg)](unity-package/package.json)
+[![Editor package: preview](https://img.shields.io/badge/editor%20package-0.5.1%20preview-orange.svg)](unity-package/package.json)
 
 ## Try it and share feedback / 试用与反馈
 
@@ -14,7 +14,7 @@ Unity 项目资源健康检查工具：在编辑器中定位丢失脚本及疑�
 
 Seeking early testers on Unity 2022.3 LTS or later. Please test on a disposable project first and report the actual result. No need to star the repository to use the tool.
 
-## Unity Editor package — v0.5.0 preview
+## Unity Editor package — v0.5.1 preview
 
 Target: Unity 2022.3 LTS and later (compatibility not yet verified in a running editor). No Python required for the editor features. No account, telemetry or external service needed by the scanner.
 
@@ -32,7 +32,19 @@ https://github.com/0530ry/unity-meta-audit.git?path=/unity-package
 
 Alternative: download the repository ZIP, extract it and use Add package from disk to select unity-package/package.json. For reproducible projects, pin the Git dependency to a reviewed commit rather than tracking main.
 
-### New: Asset Storage / 资源存储分析
+### v0.5.1 stability update / 稳定性修复
+
+Both editor report exporters now require a new destination file and refuse overwrites. Saved-scene and storage scans share path validation that rejects paths outside Assets and detected symbolic links. Storage hashing checks cancellation between 256 KiB blocks. This is not a sandbox against concurrent filesystem changes.
+
+Shared C# file handling can be tested outside Unity using .NET 8:
+
+```sh
+dotnet run --project tests-dotnet/AuditFiles.Tests/AuditFiles.Tests.csproj --configuration Release
+```
+
+The workflow runs these checks on Windows and Linux. They do not compile or exercise Unity-dependent code; see the manual validation checklist for editor testing.
+
+### Asset Storage / 资源存储分析
 
 Open **Tools > Unity Meta Audit - Storage** and click **Scan Assets**. The separate window indexes imported source files under Assets, lists the top 100 largest files and groups nonempty same-size files with matching SHA-256 hashes. Select Locate to find an asset in the Project window, or export a new local JSON report. Cancellation and unreadable or linked source paths produce partial results.
 
