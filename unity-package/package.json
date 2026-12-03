@@ -1,6 +1,6 @@
 {
   "name": "com.meta-audit.unity",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "displayName": "Unity Meta Audit",
   "description": "Read-only script, reference and source asset storage auditing for Unity.",
   "unity": "2022.3",
