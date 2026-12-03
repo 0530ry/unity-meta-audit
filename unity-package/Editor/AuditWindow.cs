@@ -13,7 +13,7 @@ namespace UnityMetaAudit.Editor
         [Serializable]
         private sealed class Report
         {
-            public string version = "0.5.0";
+            public string version = "0.5.1";
             public string savedSceneScope;
             public bool scanPrefabs, scanOpenScenes, inspectReferences;
             public int scannedItems, plannedItems;
@@ -51,7 +51,8 @@ namespace UnityMetaAudit.Editor
             EditorGUILayout.LabelField("Search / 搜索", GUILayout.Width(90));
             var newFilter = EditorGUILayout.TextField(filter);
             if (newFilter != filter) { filter = newFilter; page = 0; }
-            if (GUILayout.Button("Export JSON", GUILayout.Width(100))) Export();
+            using (new EditorGUI.DisabledScope(report.savedSceneScope == null))
+                if (GUILayout.Button("Export JSON", GUILayout.Width(100))) Export();
             EditorGUILayout.EndHorizontal();
 
             var rows = report.findings.Where(f =>
@@ -156,7 +157,7 @@ namespace UnityMetaAudit.Editor
         {
             var path = EditorUtility.SaveFilePanel("Export local audit report", "", "unity-audit", "json");
             if (string.IsNullOrEmpty(path)) return;
-            try { File.WriteAllText(path, JsonUtility.ToJson(report, true)); }
+            try { AuditFiles.WriteNewReport(path, JsonUtility.ToJson(report, true)); }
             catch (Exception ex) { EditorUtility.DisplayDialog("Export failed", ex.Message, "OK"); }
         }
     }
