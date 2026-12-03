@@ -4,6 +4,8 @@ Status: **not executed**. Run in a disposable Unity project, not a production ga
 
 | Test | Expected result |
 |---|---|
+| Cancel while hashing a large duplicate candidate | Partial report; cancellation checked between blocks |
+| Export the scene audit report over an existing file | Existing file preserved; export refused |
 | Open Tools > Unity Meta Audit - Storage in a disposable project | Storage window appears |
 | Import two nonempty files with identical bytes and a different same-size file | Only the matching SHA-256 files form a duplicate group |
 | Import a larger source file | Largest list orders by descending source-file size |
