@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Security.Cryptography;
 using UnityEditor;
 using UnityEngine;
 
@@ -28,7 +27,7 @@ namespace UnityMetaAudit.Editor
         [Serializable]
         private sealed class Report
         {
-            public string version = "0.5.0";
+            public string version = "0.5.1";
             public bool complete;
             public int indexedFiles, hashedFiles;
             public long indexedSourceBytes, duplicateSourceBytes;
@@ -105,26 +104,12 @@ namespace UnityMetaAudit.Editor
             EditorGUILayout.EndHorizontal();
         }
 
-        private static bool SafePath(string full, string root)
-        {
-            var current = full;
-            while (!string.Equals(current, root, StringComparison.Ordinal))
-            {
-                if (string.IsNullOrEmpty(current)) return false;
-                var attrs = File.GetAttributes(current);
-                if ((attrs & FileAttributes.ReparsePoint) != 0) return false;
-                current = Path.GetDirectoryName(current);
-            }
-            return (File.GetAttributes(root) & FileAttributes.ReparsePoint) == 0;
-        }
-
         private void Scan()
         {
             report = new Report();
             page = 0;
             var indexed = new List<AssetFile>();
             var root = Path.GetFullPath(Application.dataPath);
-            var project = Path.GetDirectoryName(root);
             try
             {
                 var paths = AssetDatabase.GetAllAssetPaths()
@@ -137,8 +122,7 @@ namespace UnityMetaAudit.Editor
                     if (EditorUtility.DisplayCancelableProgressBar("Asset Storage: inventory", path, (float)i / paths.Length)) return;
                     try
                     {
-                        var full = Path.GetFullPath(Path.Combine(project, path));
-                        if (!SafePath(full, root)) { report.errors.Add(path + ": linked path skipped"); continue; }
+                        var full = AuditFiles.ResolveAsset(root, path);
                         var info = new FileInfo(full);
                         if (!info.Exists) { report.errors.Add(path + ": source file unavailable"); continue; }
                         indexed.Add(new AssetFile { path = path, bytes = info.Length });
@@ -150,7 +134,6 @@ namespace UnityMetaAudit.Editor
 
                 var candidates = indexed.Where(f => f.bytes > 0).GroupBy(f => f.bytes)
                     .Where(g => g.Count() > 1).SelectMany(g => g).ToArray();
-                using (var sha = SHA256.Create())
                 {
                     for (int i = 0; i < candidates.Length; i++)
                     {
@@ -158,20 +141,20 @@ namespace UnityMetaAudit.Editor
                         if (EditorUtility.DisplayCancelableProgressBar("Asset Storage: SHA-256", file.path, (float)i / candidates.Length)) return;
                         try
                         {
-                            var full = Path.GetFullPath(Path.Combine(project, file.path));
-                            if (!SafePath(full, root)) throw new IOException("Linked path skipped");
+                            var full = AuditFiles.ResolveAsset(root, file.path);
                             var before = new FileInfo(full);
                             var length = before.Length;
                             var stamp = before.LastWriteTimeUtc;
-                            string hash;
-                            using (var stream = File.OpenRead(full))
-                                hash = BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant();
+                            string hash = AuditFiles.HashFile(full, done => EditorUtility.DisplayCancelableProgressBar(
+                                "Asset Storage: SHA-256", file.path,
+                                (float)((i + (double)done / Math.Max(1L, length)) / candidates.Length)));
                             before.Refresh();
                             if (length != file.bytes || before.Length != length || before.LastWriteTimeUtc != stamp)
                                 throw new IOException("File changed during scan; rescan");
                             file.sha256 = hash;
                             report.hashedFiles++;
                         }
+                        catch (OperationCanceledException) { return; }
                         catch (Exception ex) { report.errors.Add(file.path + ": " + ex.Message); }
                     }
                 }
@@ -199,9 +182,7 @@ namespace UnityMetaAudit.Editor
             try
             {
                 // Avoid overwriting existing files, including source assets.
-                using (var stream = new FileStream(path, FileMode.CreateNew, FileAccess.Write))
-                using (var writer = new StreamWriter(stream))
-                    writer.Write(JsonUtility.ToJson(report, true));
+                AuditFiles.WriteNewReport(path, JsonUtility.ToJson(report, true));
             }
             catch (Exception ex) { EditorUtility.DisplayDialog("Export failed", ex.Message, "OK"); }
         }
