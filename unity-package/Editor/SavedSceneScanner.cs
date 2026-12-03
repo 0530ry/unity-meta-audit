@@ -31,7 +31,7 @@ namespace UnityMetaAudit.Editor
         // Inspect saved text only. Never open scenes or execute scene scripts.
         internal static void Scan(string path, List<Finding> findings)
         {
-            var fullPath = Path.Combine(Path.GetDirectoryName(Application.dataPath), path);
+            var fullPath = AuditFiles.ResolveAsset(Application.dataPath, path);
             var cache = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
             using (var stream = File.OpenRead(fullPath))
             {
