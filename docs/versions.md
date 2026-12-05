@@ -10,5 +10,6 @@ These links point to historical commits, not formal GitHub Releases.
 | v0.4.0 preview | Saved-scene script audit, scope selector, scan coverage reporting | [Browse](https://github.com/0530ry/unity-meta-audit/tree/dfd55af11f04cb064561b2b6a6f48a3d590ae685) |
 | v0.5.0 preview | Source asset size ranking and duplicate SHA-256 audit | [Browse](https://github.com/0530ry/unity-meta-audit/tree/3379c08488e2512da8891ca8b18d6104be1ad194) |
 | v0.5.1 preview | Safer file handling, cancellable hashing and C# regression checks | [Browse](https://github.com/0530ry/unity-meta-audit/tree/b8c90b6f74c5abad3325d55a823148d49a44ec6e) |
+| v0.6.0 handoff CLI | Offline ZIP transfer integrity verification; editor stays at v0.5.1 | [Browse](https://github.com/0530ry/unity-meta-audit/tree/daeed8895e4bc3afc11b532b70595bf8c7f29d83) |
 
 For current source, use the main branch. Editor compilation and runtime testing remain pending.
