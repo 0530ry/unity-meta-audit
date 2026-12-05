@@ -6,6 +6,19 @@ Unity 项目资源健康检查工具：在编辑器中定位丢失脚本及疑�
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Editor package: preview](https://img.shields.io/badge/editor%20package-0.5.1%20preview-orange.svg)](unity-package/package.json)
 
+## New: offline project handoff verification — v0.6.0 CLI
+
+Transferring a Unity project via ZIP or USB? Verify that the received Assets, Packages and ProjectSettings files match a sender-generated SHA-256 manifest before extracting or opening Unity.
+
+```sh
+python unity_handoff.py snapshot "D:/GameProject" > handoff.json
+python unity_handoff.py verify "E:/GameProject.zip" handoff.json
+```
+
+Reports missing, added and modified files, including same-size changes. No Unity installation or network is required. This checks transfer integrity, not project health or buildability. The native editor package remains at v0.5.1 preview.
+
+[Full handoff instructions and limitations / 工程交付验收教程](docs/handoff.md)
+
 ## Try it and share feedback / 试用与反馈
 
 - [Install the editor package](#install--安装) · [Download source ZIP](https://github.com/0530ry/unity-meta-audit/archive/refs/heads/main.zip)
